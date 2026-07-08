@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ROS / catkin
+devel/
+install/
+build/
+log/
+.catkin_tools/
+
+# Firmware build outputs
+*.elf
+*.hex
+*.bin
+*.map
+*.o
+*.d
+
+# Runtime logs and generated maps
+logs/
+*.log
+robot_maps/
+maps/*.pgm
+maps/*.png
+maps/*.zip
+
+# ML / simulation artifacts
+rl_isaaclab/logs/
+rl_isaaclab/assets/_isaac_usd_cache/
+*.pt
+*.pth
+*.onnx
+events.out.tfevents*
+
+# Local secrets and machine-specific files
+.env
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+known_hosts
+
+# Temporary files
+*.tmp
+*.bak
+~$*
+.DS_Store
+Thumbs.db

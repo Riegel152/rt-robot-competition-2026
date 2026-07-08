@@ -1,0 +1,13 @@
+task: RtRobot-CpgResidual-Direct-v0
+device: cuda:0
+headless: true
+num_envs: 32
+fallback_num_envs: 16
+max_iterations_smoke: 100
+num_steps_per_env: 24
+save_interval: 25
+notes:
+  - RTX 4060 Laptop 8GB is below recommended Isaac Sim VRAM.
+  - Keep rendering off and use simplified collision geometry.
+  - Reduce num_envs before changing reward or model size.
+

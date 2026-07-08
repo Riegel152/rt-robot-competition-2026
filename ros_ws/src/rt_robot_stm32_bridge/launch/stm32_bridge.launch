@@ -1,0 +1,41 @@
+<launch>
+  <arg name="port" default="/dev/ttyUSB1" />
+  <arg name="baudrate" default="115200" />
+  <arg name="command_topic" default="/cmd_vel" />
+  <arg name="state_topic" default="/base/state" />
+  <arg name="odom_topic" default="/odom" />
+  <arg name="status_topic" default="/stm32/bridge_status" />
+  <arg name="odom_frame" default="odom" />
+  <arg name="base_frame" default="base_link" />
+  <arg name="command_hz" default="20.0" />
+  <arg name="loop_hz" default="50.0" />
+  <arg name="status_interval" default="1.0" />
+  <arg name="command_timeout" default="0.5" />
+  <arg name="heartbeat_timeout" default="0.5" />
+  <arg name="require_heartbeat" default="true" />
+  <arg name="publish_odom" default="true" />
+  <arg name="publish_tf" default="true" />
+  <arg name="mock_without_serial" default="false" />
+  <arg name="force_mock" default="false" />
+
+  <node pkg="rt_robot_stm32_bridge" type="stm32_serial_bridge.py" name="stm32_serial_bridge" output="screen">
+    <param name="port" value="$(arg port)" />
+    <param name="baudrate" value="$(arg baudrate)" />
+    <param name="command_topic" value="$(arg command_topic)" />
+    <param name="state_topic" value="$(arg state_topic)" />
+    <param name="odom_topic" value="$(arg odom_topic)" />
+    <param name="status_topic" value="$(arg status_topic)" />
+    <param name="odom_frame" value="$(arg odom_frame)" />
+    <param name="base_frame" value="$(arg base_frame)" />
+    <param name="command_hz" value="$(arg command_hz)" />
+    <param name="loop_hz" value="$(arg loop_hz)" />
+    <param name="status_interval" value="$(arg status_interval)" />
+    <param name="command_timeout" value="$(arg command_timeout)" />
+    <param name="heartbeat_timeout" value="$(arg heartbeat_timeout)" />
+    <param name="require_heartbeat" value="$(arg require_heartbeat)" />
+    <param name="publish_odom" value="$(arg publish_odom)" />
+    <param name="publish_tf" value="$(arg publish_tf)" />
+    <param name="mock_without_serial" value="$(arg mock_without_serial)" />
+    <param name="force_mock" value="$(arg force_mock)" />
+  </node>
+</launch>

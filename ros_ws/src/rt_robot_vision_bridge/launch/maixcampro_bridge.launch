@@ -1,0 +1,28 @@
+<launch>
+  <arg name="host" default="0.0.0.0" />
+  <arg name="port" default="9100" />
+  <arg name="start_target_selector" default="true" />
+  <arg name="target_labels" default="" />
+  <arg name="min_score" default="0.4" />
+  <arg name="selection_mode" default="center_priority" />
+  <arg name="image_width" default="320" />
+  <arg name="image_height" default="240" />
+
+  <node pkg="rt_robot_vision_bridge" type="maixcampro_bridge.py" name="maixcampro_bridge" output="screen">
+    <param name="host" value="$(arg host)" />
+    <param name="port" value="$(arg port)" />
+  </node>
+
+  <group if="$(arg start_target_selector)">
+    <node pkg="rt_robot_vision_bridge" type="vision_target_selector.py" name="vision_target_selector" output="screen">
+      <param name="target_labels" value="$(arg target_labels)" />
+      <param name="min_score" value="$(arg min_score)" />
+      <param name="selection_mode" value="$(arg selection_mode)" />
+      <param name="image_width" value="$(arg image_width)" />
+      <param name="image_height" value="$(arg image_height)" />
+      <param name="detections_topic" value="/vision/detections" />
+      <param name="target_topic" value="/vision/target" />
+      <param name="publish_empty" value="true" />
+    </node>
+  </group>
+</launch>

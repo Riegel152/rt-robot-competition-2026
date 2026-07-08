@@ -1,0 +1,20 @@
+<launch>
+  <arg name="config_file" default="$(env RT_ROBOT_PROJECT_ROOT)/configs/vision/maixcampro.yaml" />
+  <arg name="start_bridge" default="true" />
+  <arg name="start_target_selector" default="true" />
+  <arg name="start_reaction" default="true" />
+
+  <rosparam command="load" file="$(arg config_file)" />
+
+  <group if="$(arg start_bridge)">
+    <node pkg="rt_robot_vision_bridge" type="maixcampro_bridge.py" name="maixcampro_bridge" output="screen" />
+  </group>
+
+  <group if="$(arg start_target_selector)">
+    <node pkg="rt_robot_vision_bridge" type="vision_target_selector.py" name="vision_target_selector" output="screen" />
+  </group>
+
+  <group if="$(arg start_reaction)">
+    <node pkg="rt_robot_vision_bridge" type="vision_reaction_controller.py" name="vision_reaction_controller" output="screen" />
+  </group>
+</launch>

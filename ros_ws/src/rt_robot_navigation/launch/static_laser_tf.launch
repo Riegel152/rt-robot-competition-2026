@@ -1,0 +1,13 @@
+<launch>
+  <arg name="base_frame" default="base_link" />
+  <arg name="laser_frame" default="laser_link" />
+  <arg name="laser_x" default="0.0" />
+  <arg name="laser_y" default="0.0" />
+  <arg name="laser_z" default="0.0" />
+  <arg name="laser_yaw" default="0.0" />
+  <arg name="laser_pitch" default="0.0" />
+  <arg name="laser_roll" default="0.0" />
+
+  <node pkg="tf2_ros" type="static_transform_publisher" name="base_to_laser_static_tf"
+        args="$(arg laser_x) $(arg laser_y) $(arg laser_z) $(arg laser_yaw) $(arg laser_pitch) $(arg laser_roll) $(arg base_frame) $(arg laser_frame)" />
+</launch>

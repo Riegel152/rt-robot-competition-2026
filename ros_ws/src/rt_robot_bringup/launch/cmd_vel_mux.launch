@@ -1,0 +1,31 @@
+<launch>
+  <arg name="navigation_topic" default="/nav/cmd_vel" />
+  <arg name="vision_topic" default="/vision/reaction_cmd_vel" />
+  <arg name="output_topic" default="/cmd_vel" />
+  <arg name="status_topic" default="/cmd_vel_mux/status" />
+  <arg name="mode_topic" default="/cmd_vel_mux/mode" />
+  <arg name="default_mode" default="auto" />
+  <arg name="control_hz" default="20.0" />
+  <arg name="navigation_timeout" default="0.6" />
+  <arg name="vision_timeout" default="0.6" />
+  <arg name="active_epsilon" default="0.01" />
+  <arg name="max_vx" default="0.20" />
+  <arg name="max_vy" default="0.12" />
+  <arg name="max_wz" default="0.50" />
+
+  <node pkg="rt_robot_bringup" type="cmd_vel_mux.py" name="cmd_vel_mux" output="screen">
+    <param name="navigation_topic" value="$(arg navigation_topic)" />
+    <param name="vision_topic" value="$(arg vision_topic)" />
+    <param name="output_topic" value="$(arg output_topic)" />
+    <param name="status_topic" value="$(arg status_topic)" />
+    <param name="mode_topic" value="$(arg mode_topic)" />
+    <param name="default_mode" value="$(arg default_mode)" />
+    <param name="control_hz" value="$(arg control_hz)" />
+    <param name="navigation_timeout" value="$(arg navigation_timeout)" />
+    <param name="vision_timeout" value="$(arg vision_timeout)" />
+    <param name="active_epsilon" value="$(arg active_epsilon)" />
+    <param name="max_vx" value="$(arg max_vx)" />
+    <param name="max_vy" value="$(arg max_vy)" />
+    <param name="max_wz" value="$(arg max_wz)" />
+  </node>
+</launch>

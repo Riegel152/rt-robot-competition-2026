@@ -1,0 +1,14 @@
+<launch>
+  <arg name="use_real_lidar" default="false" />
+  <arg name="lidar_serial_port" default="/dev/wheeltec_lidar" />
+  <arg name="use_mock_stm32" default="true" />
+  <arg name="stm32_port" default="/dev/ttyUSB1" />
+
+  <include file="$(find rt_robot_bringup)/launch/demo.launch">
+    <arg name="use_real_lidar" value="$(arg use_real_lidar)" />
+    <arg name="lidar_serial_port" value="$(arg lidar_serial_port)" />
+    <arg name="use_mock_stm32" value="$(arg use_mock_stm32)" />
+    <arg name="stm32_port" value="$(arg stm32_port)" />
+  </include>
+  <include file="$(find rt_robot_bringup)/launch/visualization.launch" />
+</launch>

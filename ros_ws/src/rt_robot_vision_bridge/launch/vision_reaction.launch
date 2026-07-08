@@ -1,0 +1,45 @@
+<launch>
+  <arg name="target_topic" default="/vision/target" />
+  <arg name="cmd_vel_topic" default="/vision/reaction_cmd_vel" />
+  <arg name="status_topic" default="/vision/reaction_status" />
+  <arg name="enabled" default="true" />
+  <arg name="image_width" default="320" />
+  <arg name="image_height" default="240" />
+  <arg name="target_area" default="0.12" />
+  <arg name="area_deadband" default="0.03" />
+  <arg name="center_deadband" default="0.08" />
+  <arg name="k_yaw" default="0.8" />
+  <arg name="max_yaw" default="0.45" />
+  <arg name="k_forward" default="0.8" />
+  <arg name="max_forward" default="0.15" />
+  <arg name="min_forward" default="0.03" />
+  <arg name="allow_reverse" default="false" />
+  <arg name="max_reverse" default="0.08" />
+  <arg name="search_on_lost" default="false" />
+  <arg name="search_yaw" default="0.18" />
+  <arg name="target_timeout" default="0.8" />
+  <arg name="control_hz" default="10.0" />
+
+  <node pkg="rt_robot_vision_bridge" type="vision_reaction_controller.py" name="vision_reaction_controller" output="screen">
+    <param name="target_topic" value="$(arg target_topic)" />
+    <param name="cmd_vel_topic" value="$(arg cmd_vel_topic)" />
+    <param name="status_topic" value="$(arg status_topic)" />
+    <param name="enabled" value="$(arg enabled)" />
+    <param name="image_width" value="$(arg image_width)" />
+    <param name="image_height" value="$(arg image_height)" />
+    <param name="target_area" value="$(arg target_area)" />
+    <param name="area_deadband" value="$(arg area_deadband)" />
+    <param name="center_deadband" value="$(arg center_deadband)" />
+    <param name="k_yaw" value="$(arg k_yaw)" />
+    <param name="max_yaw" value="$(arg max_yaw)" />
+    <param name="k_forward" value="$(arg k_forward)" />
+    <param name="max_forward" value="$(arg max_forward)" />
+    <param name="min_forward" value="$(arg min_forward)" />
+    <param name="allow_reverse" value="$(arg allow_reverse)" />
+    <param name="max_reverse" value="$(arg max_reverse)" />
+    <param name="search_on_lost" value="$(arg search_on_lost)" />
+    <param name="search_yaw" value="$(arg search_yaw)" />
+    <param name="target_timeout" value="$(arg target_timeout)" />
+    <param name="control_hz" value="$(arg control_hz)" />
+  </node>
+</launch>

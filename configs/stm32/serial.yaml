@@ -1,0 +1,8 @@
+stm32:
+  board: "STM32F4"
+  role: "rtthread_chassis_controller"
+  port: "/dev/ttyCH341USB0"
+  baudrate: 115200
+  timeout_ms: 500
+  command_topic: "/cmd_vel"
+  state_topic: "/base/state"

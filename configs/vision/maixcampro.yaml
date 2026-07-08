@@ -1,0 +1,37 @@
+vision:
+  device: "MaixCamPro"
+  mode: "tcp_server"
+  host: "0.0.0.0"
+  port: 9100
+  protocol: "json_lines"
+  frame_id: "maixcampro"
+  output_topic: "/vision/detections"
+  status_topic: "/vision/bridge_status"
+  target_topic: "/vision/target"
+  reaction_cmd_topic: "/vision/reaction_cmd_vel"
+  reaction_status_topic: "/vision/reaction_status"
+  target_selector:
+    target_labels: []
+    min_score: 0.4
+    selection_mode: "center_priority"
+    image_width: 320
+    image_height: 240
+    publish_empty: true
+  reaction:
+    enabled: true
+    image_width: 320
+    image_height: 240
+    target_area: 0.12
+    area_deadband: 0.03
+    center_deadband: 0.08
+    k_yaw: 0.8
+    max_yaw: 0.45
+    k_forward: 0.8
+    max_forward: 0.15
+    min_forward: 0.03
+    allow_reverse: false
+    max_reverse: 0.08
+    search_on_lost: false
+    search_yaw: 0.18
+    target_timeout: 0.8
+    control_hz: 10.0

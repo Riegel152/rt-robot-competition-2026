@@ -1,0 +1,6 @@
+<launch>
+  <arg name="map_path" default="$(env RT_ROBOT_PROJECT_ROOT)/maps/indoor_map" />
+
+  <node pkg="map_server" type="map_saver" name="map_saver" output="screen"
+        args="-f $(arg map_path)" />
+</launch>

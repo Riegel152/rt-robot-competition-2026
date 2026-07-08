@@ -1,0 +1,5 @@
+<launch>
+  <node pkg="rt_robot_lidar" type="fake_scan.py" name="n10p_fake_scan" output="screen">
+    <param name="frame_id" value="laser_link" />
+  </node>
+</launch>

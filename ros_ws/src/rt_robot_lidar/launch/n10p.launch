@@ -1,0 +1,12 @@
+<launch>
+  <arg name="serial_port" default="/dev/wheeltec_lidar" />
+  <arg name="frame_id" default="laser_link" />
+  <arg name="scan_topic" default="/scan" />
+
+  <!-- Default real N10P entry: serial transport. Use n10p_sim.launch for no-hardware tests. -->
+  <include file="$(find rt_robot_lidar)/launch/n10p_real_serial.launch">
+    <arg name="serial_port" value="$(arg serial_port)" />
+    <arg name="frame_id" value="$(arg frame_id)" />
+    <arg name="scan_topic" value="$(arg scan_topic)" />
+  </include>
+</launch>

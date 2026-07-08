@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rt-robot-isaaclab"
+version = "0.1.0"
+description = "Isaac Lab CPG-residual RL scaffold for the RT robot quadruped"
+requires-python = ">=3.11"
+dependencies = [
+  "torch>=2.7",
+  "numpy<2",
+  "onnx>=1.18",
+  "onnxruntime>=1.18",
+  "mujoco>=3.2",
+  "gymnasium>=1.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

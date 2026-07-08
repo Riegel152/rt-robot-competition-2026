@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>rt_robot_description</name>
+  <version>0.1.0</version>
+  <description>Simple visualization description for the RT robot bring-up.</description>
+  <maintainer email="rt_robot@example.com">RT Robot Team</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>rviz</exec_depend>
+</package>

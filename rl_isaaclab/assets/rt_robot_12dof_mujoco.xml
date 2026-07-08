@@ -1,0 +1,129 @@
+<mujoco model="rt_robot_12dof">
+  <compiler angle="radian" coordinate="local" inertiafromgeom="false"/>
+  <option timestep="0.005" gravity="0 0 -9.81" integrator="RK4"/>
+
+  <default>
+    <joint damping="1.0" armature="0.01" limited="true"/>
+    <geom condim="3" friction="0.8 0.02 0.001" solimp="0.9 0.95 0.001" solref="0.02 1"/>
+    <position kp="38" kv="8" forcerange="-7 7"/>
+  </default>
+
+  <asset>
+    <material name="base_gray" rgba="0.25 0.28 0.32 1"/>
+    <material name="leg_blue" rgba="0.10 0.35 0.85 1"/>
+    <material name="leg_gray" rgba="0.45 0.47 0.50 1"/>
+    <material name="leg_dark" rgba="0.18 0.19 0.21 1"/>
+    <material name="foot_black" rgba="0.02 0.02 0.02 1"/>
+    <material name="floor_mat" rgba="0.35 0.38 0.34 1"/>
+  </asset>
+
+  <worldbody>
+    <light name="top" pos="0 0 2.5" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="3 3 0.05" material="floor_mat" friction="1.10 0.02 0.001"/>
+
+    <body name="base" pos="0 0 0.36">
+      <freejoint name="base_free"/>
+      <inertial pos="0 0 0" mass="2.2" fullinertia="0.018 0.006 0.020 0 0 0"/>
+      <geom name="base_geom" type="box" size="0.144 0.058 0.038" material="base_gray"/>
+
+      <body name="LF_roll_link" pos="0.100 0.055 -0.030">
+        <joint name="LF_ROLL" axis="1 0 0" range="-0.35 0.35"/>
+        <inertial pos="0 0 -0.012" mass="0.08" fullinertia="0.00004 0.00004 0.00003 0 0 0"/>
+        <geom type="box" pos="0 0 -0.012" size="0.0225 0.015 0.012" material="leg_blue"/>
+        <body name="LF_thigh" pos="0 0 0">
+          <joint name="LF_HIP" axis="0 1 0" range="-1.05 1.05"/>
+          <inertial pos="0 0 -0.072" mass="0.18" fullinertia="0.00035 0.00035 0.00005 0 0 0"/>
+          <geom type="box" pos="0 0 -0.072" size="0.016 0.015 0.072" material="leg_gray"/>
+          <body name="LF_shank" pos="0 0 -0.144">
+          <!-- Axis sign aligned by MuJoCo CPG-only sim2sim probe. -->
+          <joint name="LF_KNEE" axis="0 -1 0" range="-1.35 1.35"/>
+            <inertial pos="0 0 -0.078" mass="0.14" fullinertia="0.00033 0.00033 0.00004 0 0 0"/>
+            <geom type="box" pos="0 0 -0.078" size="0.014 0.013 0.078" material="leg_dark"/>
+            <body name="LF_FOOT" pos="0 0 -0.156">
+              <inertial pos="0 0 0" mass="0.04" fullinertia="0.00001 0.00001 0.00001 0 0 0"/>
+              <geom name="LF_foot_geom" type="sphere" size="0.018" material="foot_black" friction="1.10 0.02 0.001"/>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <body name="RF_roll_link" pos="0.100 -0.055 -0.030">
+        <joint name="RF_ROLL" axis="1 0 0" range="-0.35 0.35"/>
+        <inertial pos="0 0 -0.012" mass="0.08" fullinertia="0.00004 0.00004 0.00003 0 0 0"/>
+        <geom type="box" pos="0 0 -0.012" size="0.0225 0.015 0.012" material="leg_blue"/>
+        <body name="RF_thigh" pos="0 0 0">
+          <joint name="RF_HIP" axis="0 1 0" range="-1.05 1.05"/>
+          <inertial pos="0 0 -0.072" mass="0.18" fullinertia="0.00035 0.00035 0.00005 0 0 0"/>
+          <geom type="box" pos="0 0 -0.072" size="0.016 0.015 0.072" material="leg_gray"/>
+          <body name="RF_shank" pos="0 0 -0.144">
+          <!-- Axis sign aligned by MuJoCo CPG-only sim2sim probe. -->
+          <joint name="RF_KNEE" axis="0 -1 0" range="-1.35 1.35"/>
+            <inertial pos="0 0 -0.078" mass="0.14" fullinertia="0.00033 0.00033 0.00004 0 0 0"/>
+            <geom type="box" pos="0 0 -0.078" size="0.014 0.013 0.078" material="leg_dark"/>
+            <body name="RF_FOOT" pos="0 0 -0.156">
+              <inertial pos="0 0 0" mass="0.04" fullinertia="0.00001 0.00001 0.00001 0 0 0"/>
+              <geom name="RF_foot_geom" type="sphere" size="0.018" material="foot_black" friction="1.10 0.02 0.001"/>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <body name="LH_roll_link" pos="-0.100 0.055 -0.030">
+        <joint name="LH_ROLL" axis="1 0 0" range="-0.35 0.35"/>
+        <inertial pos="0 0 -0.012" mass="0.08" fullinertia="0.00004 0.00004 0.00003 0 0 0"/>
+        <geom type="box" pos="0 0 -0.012" size="0.0225 0.015 0.012" material="leg_blue"/>
+        <body name="LH_thigh" pos="0 0 0">
+          <!-- Axis sign aligned by MuJoCo CPG-only sim2sim probe. -->
+          <joint name="LH_HIP" axis="0 -1 0" range="-1.05 1.05"/>
+          <inertial pos="0 0 -0.072" mass="0.18" fullinertia="0.00035 0.00035 0.00005 0 0 0"/>
+          <geom type="box" pos="0 0 -0.072" size="0.016 0.015 0.072" material="leg_gray"/>
+          <body name="LH_shank" pos="0 0 -0.144">
+            <joint name="LH_KNEE" axis="0 1 0" range="-1.35 1.35"/>
+            <inertial pos="0 0 -0.078" mass="0.14" fullinertia="0.00033 0.00033 0.00004 0 0 0"/>
+            <geom type="box" pos="0 0 -0.078" size="0.014 0.013 0.078" material="leg_dark"/>
+            <body name="LH_FOOT" pos="0 0 -0.156">
+              <inertial pos="0 0 0" mass="0.04" fullinertia="0.00001 0.00001 0.00001 0 0 0"/>
+              <geom name="LH_foot_geom" type="sphere" size="0.018" material="foot_black" friction="1.10 0.02 0.001"/>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <body name="RH_roll_link" pos="-0.100 -0.055 -0.030">
+        <joint name="RH_ROLL" axis="1 0 0" range="-0.35 0.35"/>
+        <inertial pos="0 0 -0.012" mass="0.08" fullinertia="0.00004 0.00004 0.00003 0 0 0"/>
+        <geom type="box" pos="0 0 -0.012" size="0.0225 0.015 0.012" material="leg_blue"/>
+        <body name="RH_thigh" pos="0 0 0">
+          <!-- Axis sign aligned by MuJoCo CPG-only sim2sim probe. -->
+          <joint name="RH_HIP" axis="0 -1 0" range="-1.05 1.05"/>
+          <inertial pos="0 0 -0.072" mass="0.18" fullinertia="0.00035 0.00035 0.00005 0 0 0"/>
+          <geom type="box" pos="0 0 -0.072" size="0.016 0.015 0.072" material="leg_gray"/>
+          <body name="RH_shank" pos="0 0 -0.144">
+            <joint name="RH_KNEE" axis="0 1 0" range="-1.35 1.35"/>
+            <inertial pos="0 0 -0.078" mass="0.14" fullinertia="0.00033 0.00033 0.00004 0 0 0"/>
+            <geom type="box" pos="0 0 -0.078" size="0.014 0.013 0.078" material="leg_dark"/>
+            <body name="RH_FOOT" pos="0 0 -0.156">
+              <inertial pos="0 0 0" mass="0.04" fullinertia="0.00001 0.00001 0.00001 0 0 0"/>
+              <geom name="RH_foot_geom" type="sphere" size="0.018" material="foot_black" friction="1.10 0.02 0.001"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="RH_HIP_pos" joint="RH_HIP" ctrlrange="-1.05 1.05"/>
+    <position name="LF_KNEE_pos" joint="LF_KNEE" ctrlrange="-1.35 1.35"/>
+    <position name="LH_HIP_pos" joint="LH_HIP" ctrlrange="-1.05 1.05"/>
+    <position name="RF_KNEE_pos" joint="RF_KNEE" ctrlrange="-1.35 1.35"/>
+    <position name="LF_HIP_pos" joint="LF_HIP" ctrlrange="-1.05 1.05"/>
+    <position name="RH_KNEE_pos" joint="RH_KNEE" ctrlrange="-1.35 1.35"/>
+    <position name="RF_HIP_pos" joint="RF_HIP" ctrlrange="-1.05 1.05"/>
+    <position name="LH_KNEE_pos" joint="LH_KNEE" ctrlrange="-1.35 1.35"/>
+    <position name="LF_ROLL_pos" joint="LF_ROLL" ctrlrange="-0.35 0.35"/>
+    <position name="RF_ROLL_pos" joint="RF_ROLL" ctrlrange="-0.35 0.35"/>
+    <position name="RH_ROLL_pos" joint="RH_ROLL" ctrlrange="-0.35 0.35"/>
+    <position name="LH_ROLL_pos" joint="LH_ROLL" ctrlrange="-0.35 0.35"/>
+  </actuator>
+</mujoco>

@@ -1,0 +1,23 @@
+<launch>
+  <arg name="use_real_lidar" default="false" />
+  <arg name="lidar_serial_port" default="/dev/wheeltec_lidar" />
+  <arg name="use_mock_stm32" default="true" />
+  <arg name="stm32_port" default="/dev/ttyUSB1" />
+
+  <group if="$(arg use_real_lidar)">
+    <include file="$(find rt_robot_lidar)/launch/n10p.launch">
+      <arg name="serial_port" value="$(arg lidar_serial_port)" />
+    </include>
+  </group>
+
+  <group unless="$(arg use_real_lidar)">
+    <include file="$(find rt_robot_lidar)/launch/n10p_sim.launch" />
+  </group>
+
+  <include file="$(find rt_robot_stm32_bridge)/launch/stm32_bridge.launch">
+    <arg name="port" value="$(arg stm32_port)" />
+    <arg name="mock_without_serial" value="$(arg use_mock_stm32)" />
+    <arg name="force_mock" value="$(arg use_mock_stm32)" />
+  </include>
+  <!-- Start MaixCamPro bridge separately when the camera is connected, or include it here after network mode is settled. -->
+</launch>

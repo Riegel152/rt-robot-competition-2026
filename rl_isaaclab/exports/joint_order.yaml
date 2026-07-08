@@ -1,0 +1,46 @@
+# Policy and deployment joint order. Keep this aligned with STM32 servo IDs.
+joint_order:
+  - servo_id: 1
+    name: RH_HIP
+    role: hip_pitch
+  - servo_id: 2
+    name: LF_KNEE
+    role: knee_pitch
+  - servo_id: 3
+    name: LH_HIP
+    role: hip_pitch
+  - servo_id: 4
+    name: RF_KNEE
+    role: knee_pitch
+  - servo_id: 5
+    name: LF_HIP
+    role: hip_pitch
+  - servo_id: 6
+    name: RH_KNEE
+    role: knee_pitch
+  - servo_id: 7
+    name: RF_HIP
+    role: hip_pitch
+  - servo_id: 8
+    name: LH_KNEE
+    role: knee_pitch
+  - servo_id: 9
+    name: LF_ROLL
+    role: hip_roll
+  - servo_id: 10
+    name: RF_ROLL
+    role: hip_roll
+  - servo_id: 11
+    name: RH_ROLL
+    role: hip_roll
+  - servo_id: 12
+    name: LH_ROLL
+    role: hip_roll
+
+servo_tick_range:
+  min: 0
+  center: 500
+  max: 1000
+  residual_limit_ticks: 20
+  tick_to_rad_assumption: 0.0041887902
+

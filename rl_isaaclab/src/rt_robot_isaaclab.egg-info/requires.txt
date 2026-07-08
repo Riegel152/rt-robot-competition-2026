@@ -1,0 +1,4 @@
+torch>=2.7
+numpy<2
+onnx>=1.18
+gymnasium>=1.2

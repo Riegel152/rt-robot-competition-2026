@@ -1,0 +1,49 @@
+<launch>
+  <arg name="cmd_vel_topic" default="/nav/cmd_vel" />
+  <arg name="scan_topic" default="/scan" />
+  <arg name="map_file" default="$(env RT_ROBOT_PROJECT_ROOT)/maps/indoor_map.yaml" />
+  <arg name="base_frame" default="base_link" />
+  <arg name="odom_frame" default="odom" />
+  <arg name="map_frame" default="map" />
+  <arg name="laser_frame" default="laser_link" />
+  <arg name="start_localization" default="true" />
+  <arg name="start_map_server" default="true" />
+  <arg name="start_static_laser_tf" default="true" />
+  <arg name="laser_x" default="0.0" />
+  <arg name="laser_y" default="0.0" />
+  <arg name="laser_z" default="0.0" />
+  <arg name="laser_yaw" default="0.0" />
+  <arg name="laser_pitch" default="0.0" />
+  <arg name="laser_roll" default="0.0" />
+
+  <include if="$(arg start_localization)" file="$(find rt_robot_navigation)/launch/localization_amcl.launch">
+    <arg name="map_file" value="$(arg map_file)" />
+    <arg name="scan_topic" value="$(arg scan_topic)" />
+    <arg name="base_frame" value="$(arg base_frame)" />
+    <arg name="odom_frame" value="$(arg odom_frame)" />
+    <arg name="map_frame" value="$(arg map_frame)" />
+    <arg name="laser_frame" value="$(arg laser_frame)" />
+    <arg name="start_map_server" value="$(arg start_map_server)" />
+    <arg name="start_static_laser_tf" value="$(arg start_static_laser_tf)" />
+    <arg name="laser_x" value="$(arg laser_x)" />
+    <arg name="laser_y" value="$(arg laser_y)" />
+    <arg name="laser_z" value="$(arg laser_z)" />
+    <arg name="laser_yaw" value="$(arg laser_yaw)" />
+    <arg name="laser_pitch" value="$(arg laser_pitch)" />
+    <arg name="laser_roll" value="$(arg laser_roll)" />
+  </include>
+
+  <node pkg="move_base" type="move_base" name="move_base" output="screen">
+    <rosparam file="$(find rt_robot_navigation)/config/costmap_common.yaml" command="load" ns="global_costmap" />
+    <rosparam file="$(find rt_robot_navigation)/config/costmap_common.yaml" command="load" ns="local_costmap" />
+    <rosparam file="$(find rt_robot_navigation)/config/global_costmap.yaml" command="load" />
+    <rosparam file="$(find rt_robot_navigation)/config/local_costmap.yaml" command="load" />
+    <rosparam file="$(find rt_robot_navigation)/config/base_local_planner.yaml" command="load" />
+    <rosparam file="$(find rt_robot_navigation)/config/move_base.yaml" command="load" />
+    <param name="global_costmap/global_frame" value="$(arg map_frame)" />
+    <param name="global_costmap/robot_base_frame" value="$(arg base_frame)" />
+    <param name="local_costmap/global_frame" value="$(arg odom_frame)" />
+    <param name="local_costmap/robot_base_frame" value="$(arg base_frame)" />
+    <remap from="cmd_vel" to="$(arg cmd_vel_topic)" />
+  </node>
+</launch>

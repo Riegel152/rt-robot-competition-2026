@@ -1,0 +1,29 @@
+<launch>
+  <arg name="vision_test_target_topic" default="/vision/test_target" />
+  <arg name="vision_cmd_topic" default="/vision/reaction_cmd_vel" />
+  <arg name="nav_cmd_topic" default="/nav/cmd_vel" />
+  <arg name="cmd_vel_topic" default="/cmd_vel" />
+
+  <include file="$(find rt_robot_lidar)/launch/n10p_sim.launch" />
+
+  <include file="$(find rt_robot_stm32_bridge)/launch/stm32_bridge.launch">
+    <arg name="mock_without_serial" value="true" />
+    <arg name="force_mock" value="true" />
+  </include>
+
+  <include file="$(find rt_robot_navigation)/launch/slam_gmapping.launch">
+    <arg name="start_lidar" value="false" />
+  </include>
+
+  <include file="$(find rt_robot_vision_bridge)/launch/vision_reaction.launch">
+    <arg name="target_topic" value="$(arg vision_test_target_topic)" />
+    <arg name="cmd_vel_topic" value="$(arg vision_cmd_topic)" />
+    <arg name="status_topic" value="/vision/reaction_status" />
+  </include>
+
+  <include file="$(find rt_robot_bringup)/launch/cmd_vel_mux.launch">
+    <arg name="navigation_topic" value="$(arg nav_cmd_topic)" />
+    <arg name="vision_topic" value="$(arg vision_cmd_topic)" />
+    <arg name="output_topic" value="$(arg cmd_vel_topic)" />
+  </include>
+</launch>

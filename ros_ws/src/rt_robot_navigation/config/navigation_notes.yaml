@@ -1,0 +1,6 @@
+navigation:
+  map_frame: "map"
+  odom_frame: "odom"
+  base_frame: "base_link"
+  scan_topic: "/scan"
+  cmd_vel_topic: "/cmd_vel"

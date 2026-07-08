@@ -1,0 +1,22 @@
+{
+  "name": "rt_robot_cpg_residual_v1",
+  "observation_dim": 62,
+  "action_dim": 12,
+  "action_semantics": "normalized residual in [-1, 1], scaled to +/-20 servo ticks",
+  "fields": [
+    {"name": "root_lin_vel_b", "dim": 3, "units": "m/s"},
+    {"name": "root_ang_vel_b", "dim": 3, "units": "rad/s"},
+    {"name": "projected_gravity_b", "dim": 3, "units": "unit"},
+    {"name": "command_vx_vy_wz", "dim": 3, "units": "m/s,m/s,rad/s"},
+    {"name": "joint_pos_minus_default", "dim": 12, "units": "rad"},
+    {"name": "joint_vel", "dim": 12, "units": "rad/s"},
+    {"name": "cpg_phase_sin_cos", "dim": 2, "units": "unit"},
+    {"name": "cpg_target_minus_default", "dim": 12, "units": "rad"},
+    {"name": "previous_action", "dim": 12, "units": "normalized"}
+  ],
+  "joint_order": [
+    "RH_HIP", "LF_KNEE", "LH_HIP", "RF_KNEE", "LF_HIP", "RH_KNEE",
+    "RF_HIP", "LH_KNEE", "LF_ROLL", "RF_ROLL", "RH_ROLL", "LH_ROLL"
+  ]
+}
+

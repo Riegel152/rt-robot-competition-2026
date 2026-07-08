@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: rt-robot-isaaclab
+Version: 0.1.0
+Summary: Isaac Lab CPG-residual RL scaffold for the RT robot quadruped
+Requires-Python: >=3.11
+Requires-Dist: torch>=2.7
+Requires-Dist: numpy<2
+Requires-Dist: onnx>=1.18
+Requires-Dist: gymnasium>=1.2

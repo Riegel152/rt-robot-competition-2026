@@ -1,0 +1,30 @@
+{
+  "device": "MaixCamPro",
+  "transport": "tcp_client",
+  "rk_host": "10.103.141.100",
+  "rk_port": 9100,
+  "frame_id": "maixcampro",
+  "camera_backend": "maix",
+  "camera_width": 320,
+  "camera_height": 240,
+  "camera_fps": 30,
+  "camera_buff_num": 1,
+  "warmup_frames": 5,
+  "detector_backend": "yolo",
+  "model_type": "yolov5",
+  "model_path": "/root/models/yolov5s.mud",
+  "model_candidates": [
+    "/root/models/yolov5s.mud",
+    "/root/models/yolov8n.mud",
+    "/root/models/yolo11n.mud",
+    "/root/models/yolo26n.mud"
+  ],
+  "dual_buff": false,
+  "confidence_threshold": 0.5,
+  "iou_threshold": 0.45,
+  "publish_hz": 2.0,
+  "mode": "loop",
+  "label": "camera_alive",
+  "score": 1.0,
+  "bbox": [0, 0, 320, 240]
+}

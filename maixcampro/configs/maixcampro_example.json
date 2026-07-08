@@ -1,0 +1,17 @@
+{
+  "device": "MaixCamPro",
+  "transport": "tcp_client",
+  "rk_host": "192.168.2.62",
+  "rk_port": 9100,
+  "frame_id": "maixcampro",
+  "camera_backend": "auto",
+  "camera_width": 640,
+  "camera_height": 480,
+  "camera_fps": 30,
+  "warmup_frames": 30,
+  "publish_hz": 2.0,
+  "mode": "smoke",
+  "label": "target",
+  "score": 0.92,
+  "bbox": [120, 80, 64, 48]
+}

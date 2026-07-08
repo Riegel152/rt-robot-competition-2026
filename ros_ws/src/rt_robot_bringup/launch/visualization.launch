@@ -1,0 +1,16 @@
+<launch>
+  <arg name="rviz_config" default="$(find rt_robot_bringup)/config/demo_viz.rviz" />
+  <arg name="launch_rviz" default="false" />
+  <arg name="launch_rqt_graph" default="true" />
+
+  <group if="$(arg launch_rviz)">
+    <node pkg="rviz" type="rviz" name="rt_robot_rviz" output="screen" args="-d $(arg rviz_config)" />
+  </group>
+
+  <group if="$(arg launch_rqt_graph)">
+    <node pkg="rqt_graph" type="rqt_graph" name="rt_robot_rqt_graph" output="screen">
+      <env name="XDG_CONFIG_HOME" value="/tmp/rt_robot_rqt_config" />
+      <env name="XDG_DATA_HOME" value="/tmp/rt_robot_rqt_data" />
+    </node>
+  </group>
+</launch>
